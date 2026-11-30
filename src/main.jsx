@@ -27,9 +27,11 @@ import { HookFormDemo } from './components/hook-form-demo/hook-form-demo.jsx'
 import { ConditionDemo } from './components/condition-demo/condition-demo.jsx'
 import { ControlledDemo } from './components/controlled-demo/controlled-demo.jsx'
 import { ContextDemo } from './components/context-demo/context-demo.jsx'
+import { DataTransportDemo } from './components/data-transport-demo/data-transport-demo.jsx'
+import { ShoppingIndex } from './dummy-shop/shopping-index.jsx'
 
 createRoot(document.getElementById('root')).render(
  
-    <ContextDemo />
+    <ShoppingIndex />
   
 )
