@@ -1,4 +1,4 @@
-import { createContext, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 import { ShoppingProducts } from "./shopping-products";
 
 export let SearchContext = createContext(null);
@@ -9,6 +9,8 @@ export function ShoppingIndex(){
 
     const [categoryName, setCategoryName] = useState('all');
     const [txtCategory, setTextCategory] = useState(null);
+    const [cartItems, setCartItems] = useState([]);
+    const [cartCount, setCartCount] = useState(0);
 
     function handleSearchChange(e){
         setTextCategory(e.target.value);
@@ -17,6 +19,20 @@ export function ShoppingIndex(){
     function handleSearchClick(){
         setCategoryName(txtCategory);
     }
+
+    function GetCartCount(){
+        setCartCount(cartItems.length);
+    }
+
+    function GetProductDetails(product){
+        cartItems.push(product);
+        alert(`${product.title}\nAdded to Cart`);
+        GetCartCount();
+    }
+
+    useEffect(()=>{
+        GetCartCount();
+    },[])
 
     return(
         <div className="container-fluid">
@@ -28,13 +44,30 @@ export function ShoppingIndex(){
                     <button onClick={handleSearchClick} className="btn btn-warning bi bi-search"></button>
                 </div>
                 </div>
-                <button className="btn position-relative btn-warning bi bi-cart4">
-                    <span className="badge rounded rounded-circle bg-danger position-absolute">0</span>
+                <button data-bs-toggle="offcanvas" data-bs-target="#cart" className="btn position-relative btn-warning bi bi-cart4">
+                    <span className="badge rounded rounded-circle bg-danger position-absolute">{cartCount}</span>
                 </button>
+                <div id="cart" className="offcanvas offcanvas-end">
+                    <div className="offcanvas-header">
+                        <h3>Your Cart Items</h3>
+                        <button className="btn btn-close" data-bs-dismiss="offcanvas"></button>
+                    </div>
+                    <div className="offcanvas-body">
+                        <table className="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Price</th>
+                                    <th>Preview</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
             </header>
             <section>
                 <SearchContext value={categoryName}>
-                     <ShoppingProducts />
+                     <ShoppingProducts onAddClick={GetProductDetails} />
                 </SearchContext>
             </section>
         </div>
