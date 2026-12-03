@@ -29,6 +29,14 @@ export function FakestoreHome(){
                     )
                 }
             </ul>
+            <div className="w-25 mt-3">
+               
+                    <form method="get" className="input-group" action='/results'>
+                        <input className="form-control" name="searchstring" type="text" placeholder="eg: category name" />
+                        <button type="submit" className="btn btn-warning bi bi-search"></button>
+                    </form>
+               
+            </div>
         </div>
     )
 }

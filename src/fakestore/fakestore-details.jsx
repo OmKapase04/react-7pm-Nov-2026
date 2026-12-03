@@ -17,19 +17,19 @@ export function FakestoreDetails(){
     }
     useEffect(()=>{
         LoadProduct();
-    },[])
+    },[params.id])
 
     return(
         <div>
             <h4>Details</h4>
             <dl className="w-25">
-                <img src={product.image} height="300" />
+                <img src={product.image} height="200" width="200" />
                 <dt>Title</dt>
                 <dd>{product.title}</dd>
                 <dt>Price</dt>
                 <dd>{product.price}</dd>
             </dl>
-            <Link to={`/products/${product.category}`}>Back to Categories</Link>
+           
         </div>
     )
 }
